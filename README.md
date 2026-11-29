@@ -1,2 +1,2 @@
-# strata-stone-demo
-Bilingual natural stone and surfaces website demo
+# STRATA | Stone & Surfaces
+A fictional bilingual static site. No dependencies or backend. Deploy the repository root. Set WHATSAPP_NUMBER in index.html to the client's international number without +. Photos are Wikimedia Commons reference images with attribution in the site. No fabricated projects or client claims. Analytics not configured.

@@ -24,7 +24,7 @@ jobs:
           for i,(name,h) in enumerate(files):
               file=urllib.parse.quote(name,safe='')
               base='https://upload.wikimedia.org/wikipedia/commons/'
-              width=1600 if i==7 else 1280
+              width=1280 if i==7 else 960
               urls=[f'{base}thumb/{h[0]}/{h}/{file}/{width}px-{file}',f'{base}{h[0]}/{h}/{file}']
               im=None
               for url in urls:
@@ -35,7 +35,13 @@ jobs:
                       break
                   except Exception as exc:
                       print(i, type(exc).__name__, str(exc)[:150])
-              if im is None: raise RuntimeError(f'Failed to download {name}')
+                      if getattr(exc,'code',0)==429:
+                          delay=exc.headers.get('Retry-After','')
+                          print('Rate limit; stop this import batch.',delay)
+                          break
+              if im is None:
+                  print(f'Stopping at {name}; keep successfully downloaded assets.')
+                  break
               im.thumbnail((width,width))
               im.save(folder/f'stone-{i}.webp','WEBP',quality=85,method=6)
               if i==7:
@@ -43,10 +49,11 @@ jobs:
               if i!=7:
                   im.thumbnail((640,640)); im.save(folder/f'stone-{i}-small.webp','WEBP',quality=83,method=6)
               print(i, name, (folder/f'stone-{i}.webp').stat().st_size)
-              time.sleep(.5)
+              time.sleep(2)
           PY
           git config user.name "Takween asset import"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/
-          git commit -m "Store optimized licensed photographs locally"
+          git diff --cached --quiet && exit 0
+          git commit -m "Store available optimized licensed photographs locally"
           git push origin HEAD:takween-session-zoom-qa

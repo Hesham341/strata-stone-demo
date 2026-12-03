@@ -214,6 +214,42 @@ html[lang=ar] .compare-intro .eyebrow{letter-spacing:0}
 .hero#home.motion-reset .hero-line,.hero#home.motion-reset .hero-kicker,.hero#home.motion-reset .hero-copy>p,.hero#home.motion-reset .hero-actions,.hero#home.motion-reset .stone-reveal,.hero#home.motion-reset .vein-trace path,.hero#home.motion-reset .hero-frame img{animation:none!important}
 @media(prefers-reduced-motion:reduce){.hero#home .hero-frame.stone-ready img,.hero#home .vein-trace path{animation:none!important;transform:none!important}}
 
+
+/* Final responsive alignment and clear pointer affordances */
+@media(min-width:1000px){
+.hero#home>.wrap:has(.collection-bar){display:none}
+.hero#home{padding-bottom:0}
+#materials .section-head,#projects .section-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px}
+#materials .section-head>p,#projects .section-head>p{max-width:65ch;margin:0}
+#projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:22px}
+#projects .project-grid>.project-card{display:flex;flex-direction:column;min-width:0;height:100%}
+#projects .project-grid>.project-card>img{display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;object-position:center}
+#projects .project-body{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-top:15px}
+#projects .project-body p{margin-bottom:9px}
+#projects .project-body .btn{margin-top:auto;align-self:stretch}
+.header .nav{gap:18px}
+.header .nav a{position:relative;padding:11px 9px;border-radius:8px;transition:color .2s,background-color .2s}
+.header .nav a::after{content:'';position:absolute;inset-inline:10px;bottom:5px;height:1px;background:#6c806d;transform:scaleX(0);transition:transform .22s var(--ease)}
+.header .nav a:hover,.header .nav a:focus-visible{background:#e5e9dd;color:#263d32}
+.header .nav a:hover::after,.header .nav a:focus-visible::after{transform:scaleX(1)}
+}
+@media(hover:hover) and (pointer:fine){
+.btn:not(:disabled),.plain:not(:disabled),.select-trigger:not(:disabled),.brand,.text-button,.footer a,.compare-check{cursor:pointer}
+.btn:not(:disabled):hover{box-shadow:0 3px 10px #22392d20}
+#projects .project-body .btn:hover,.stone-body .btn.alt:hover{background:#e2e8db;border-color:#738b72}
+.select-trigger:hover{border-color:#879a83;background:#f1f2ea}
+.compare-check:hover{background:#e8ecdf}
+.header .brand:hover{color:#60765f}
+.footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.dialog-top button:hover{background:#e4e9df;border-color:#8da18b}
+}
+@media(max-width:699px){
+#guideCards.guide{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0}
+#guideCards>article[role=listitem]{align-self:stretch;min-height:0;padding-bottom:27px}
+#guideCards>article[role=listitem]:last-child{padding-bottom:27px}
+}
+@media(prefers-reduced-motion:reduce){.header .nav a,.header .nav a::after{transition:none!important}}
+
 </style><!-- Microsoft Clarity: ?clarity=off saves an opt-out on this browser for this site. -->
   <script>
     (() => {

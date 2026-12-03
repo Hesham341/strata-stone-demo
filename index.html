@@ -302,15 +302,15 @@ html[lang=ar] .hero#home h1{font-size:clamp(2.6rem,5.5vw,5rem);line-height:1.26;
 #guideCards>article[role=listitem] .journey-connector{width:3px;inset-inline-start:calc(var(--step-size)/2 - 1.5px)}
 #guideCards .journey-connector::before{background:linear-gradient(180deg,#c6a368,#e4c184,#b8955b);border-radius:4px}
 #guideCards .journey-connector::after{width:9px;height:9px;background:#ffe3a4;box-shadow:0 0 8px 3px #c7a567a8,0 0 15px #e4c184;z-index:1}
-#guideCards.journey-play>article:nth-child(1) .journey-connector{--journey-delay:.36s}
-#guideCards.journey-play>article:nth-child(2) .journey-connector{--journey-delay:1.51s}
-#guideCards.journey-play .journey-connector::before{animation:journeyFill 1.15s linear var(--journey-delay) both}
-#guideCards.journey-play .journey-connector::after{animation:journeyTravel 1.15s linear var(--journey-delay) both}
-#guide.section-enter #guideCards.journey-play>article[role=listitem] b{animation:takweenStepSignal .82s ease-out both}
+#guideCards.journey-play>article:nth-child(1) .journey-connector{--journey-delay:.72s}
+#guideCards.journey-play>article:nth-child(2) .journey-connector{--journey-delay:2.69s}
+#guideCards.journey-play .journey-connector::before{animation:journeyFill 1.25s linear var(--journey-delay) both}
+#guideCards.journey-play .journey-connector::after{animation:journeyTravel 1.25s linear var(--journey-delay) both}
+#guide.section-enter #guideCards.journey-play>article[role=listitem] b{animation:takweenStepSignal 1.82s ease-in-out both}
 #guide.section-enter #guideCards.journey-play>article:nth-child(1) b{animation-delay:0s}
-#guide.section-enter #guideCards.journey-play>article:nth-child(2) b{animation-delay:1.51s}
-#guide.section-enter #guideCards.journey-play>article:nth-child(3) b{animation-delay:2.66s}
-@keyframes takweenStepSignal{0%{border-color:#718674;box-shadow:0 0 0 5px var(--bg);transform:scale(1)}40%{border-color:#efd39b;box-shadow:0 0 0 3px var(--bg),0 0 0 7px #c7a5679c,0 0 22px #c7a56770;transform:scale(1.045)}100%{border-color:#c8aa72;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #c8aa7255;transform:scale(1)}}
+#guide.section-enter #guideCards.journey-play>article:nth-child(2) b{animation-delay:1.97s}
+#guide.section-enter #guideCards.journey-play>article:nth-child(3) b{animation-delay:3.94s}
+@keyframes takweenStepSignal{0%{border-color:#718674;box-shadow:0 0 0 5px var(--bg);transform:scale(1)}48%{border-color:#efd39b;box-shadow:0 0 0 3px var(--bg),0 0 0 7px #c7a5679c,0 0 22px #c7a56770;transform:scale(1.045)}100%{border-color:#c8aa72;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #c8aa7255;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.compare-actions .btn::after{animation:none!important;display:none}#guide.section-enter #guideCards.journey-play>article[role=listitem] b{animation:none!important}#guideCards.journey-play .journey-connector::before,#guideCards.journey-play .journey-connector::after{animation:none!important}}
 
 </style><!-- Microsoft Clarity: ?clarity=off saves an opt-out on this browser for this site. -->

@@ -476,7 +476,7 @@ const photos=[
 ['Bright_hallway_in_a_modern_building_showcasing_wood_and_marble_design_elements.jpg','18','Shixart1985','2.0'],
 ['Engineered_quartz_kitchen_countertop_with_waterfall.jpg','f0','Stilfehler','4.0'],
 ['Kitchen_stone_countertops.jpg','d4','Chris Feser','2.0']];
-const imageURL=(i,w=960)=>{let [n,h]=photos[i],file=encodeURIComponent(n);return 'https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h+'/'+file+'/'+w+'px-'+file};
+const imageURL=(i,w=960)=>{if(i===0||i===1)return 'assets/stone-'+i+(w<=640?'-small':'')+'.webp';let [n,h]=photos[i],file=encodeURIComponent(n);return 'https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h+'/'+file+'/'+w+'px-'+file};
 const sourceURL=i=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photos[i][0]);
 const t=a=>a[lang==='ar'?0:1];
 const mats=[

@@ -431,7 +431,54 @@ img.loading-photo.image-ready{opacity:1}
 #quoteForm .quote-pair .select-trigger{padding-inline:12px}
 }
 </style><!-- Microsoft Clarity: ?clarity=off saves an opt-out on this browser for this site. -->
+    <!-- Sentry: production-only, error-only; no visitor identity, replay or tracing. -->
   <script>
+  (() => {
+    if (location.hostname !== "hesham-strata.pages.dev" || navigator.webdriver) return;
+    window.sentryOnLoad = function () {
+      if (!window.Sentry) return;
+      Sentry.init({
+        environment: "production",
+        sendDefaultPii: false,
+        tracesSampleRate: 0,
+        replaysSessionSampleRate: 0,
+        replaysOnErrorSampleRate: 0,
+        enableLogs: false,
+        autoSessionTracking: false,
+        maxBreadcrumbs: 0,
+        beforeSend(event) {
+          const values = (event.exception?.values || []).map(value => {
+            const type = /^(Error|TypeError|ReferenceError|RangeError|SyntaxError|URIError|EvalError|AggregateError|DOMException)$/.test(value.type || "") ? value.type : "Error";
+            const frames = (value.stacktrace?.frames || []).flatMap(frame => {
+              try {
+                const url = new URL(frame.filename || "", location.origin);
+                if (url.origin !== location.origin) return [];
+                return [{ filename: url.origin + url.pathname, lineno: frame.lineno, colno: frame.colno, in_app: true }];
+              } catch (_) { return []; }
+            });
+            return { type, value: type + " in website JavaScript", stacktrace: { frames } };
+          }).filter(value => value.stacktrace.frames.length);
+          if (!values.length) return null;
+          return {
+            event_id: event.event_id,
+            timestamp: event.timestamp,
+            platform: "javascript",
+            environment: "production",
+            level: "error",
+            exception: { values },
+            sdk: event.sdk
+          };
+        }
+      });
+    };
+    const script = document.createElement("script");
+    script.src = "https://js.sentry-cdn.com/204b8dc6a191f24c4ca0a2012039e72a.min.js";
+    script.crossOrigin = "anonymous";
+    script.async = true;
+    document.head.appendChild(script);
+  })();
+  </script>
+<script>
     (() => {
       const key = 'hesham-clarity-owner-optout-v1';
       const address = new URL(location.href);

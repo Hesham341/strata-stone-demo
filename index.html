@@ -463,6 +463,12 @@ html[dir=rtl] #materialPrefillNotice{translate:50% 0}
 
 /* Separate the introductory guide from the adjacent collection without divider lines. */
 #guide{background:#e8ebe1;--bg:#e8ebe1}
+
+/* Match the material-card zoom without overriding the project entrance animation. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+#projects .project-image-button>img{transition:opacity .32s ease-out,scale .25s var(--ease)}
+#projects .project-card:hover>.project-image-button>img{scale:1.045}
+}
 </style><!-- Microsoft Clarity: ?clarity=off saves an opt-out on this browser for this site. -->
     <!-- Sentry: production-only, error-only; no visitor identity, replay or tracing. -->
   <script>

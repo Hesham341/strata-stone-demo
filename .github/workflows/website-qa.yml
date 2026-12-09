@@ -143,6 +143,9 @@ jobs:
           })().catch(error=>{ console.error(error); process.exitCode=1; });
           JS
           node check.cjs
+      - name: Takween touch and language regression
+        shell: bash
+        run: NODE_PATH="$RUNNER_TEMP/website-qa/node_modules" node tests/touch-regression.cjs
       - name: Compare screenshots with previous main run
         if: always() && !cancelled() && github.ref == 'refs/heads/main'
         continue-on-error: true

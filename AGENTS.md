@@ -27,3 +27,9 @@ Never commit secrets or expose secret values in logs, reports or screenshots. Us
 - Use the dedicated `cloudflare_browser_rendering` connection for authorized public-site screenshots/DOM inspection. Use Playwright for interactive QA; a screenshot alone is not functional verification. Conserve quotas and avoid exposing credentials.
 - Inspect the actual Pages source, production branch, build settings and latest production deployment. For Git-integrated projects, use the existing GitHub deployment path; for Direct Upload, use the established authorized deployment method or an explicitly configured GitHub Actions/Wrangler workflow with restricted credentials stored in GitHub Actions secrets. Never recreate projects, change URLs or switch deployment modes just to work around a connector error.
 - Confirm GitHub Actions results and verify the intended production deployment against the expected commit or built artifact, then check the live site. Distinguish verified read access, write capability, deployment success and live-site verification. If a connector fails, try all relevant authorized alternatives before declaring a blocker; report the exact failing operation and what was actually verified.
+
+## Takween touch and header regression
+
+- Gate mouse hover on genuine pointer modality; use input-mode.js for temporary press feedback and clear on pointerup, cancellation, scrolling and navigation. Preserve keyboard focus and real selected/checked/expanded states.
+- Keep the menu icon-only with an accessible localized label, borderless language and menu controls with 44px targets, and the MOTIO/Honey-style 140ms exit and 360ms entrance language transition. Respect reduced motion and preserve form/filter selections.
+- Run tests/touch-regression.cjs in site-local Website QA. Verify repeated touch taps, language, filters, comparison, details, quote preview, cancellation, mouse and keyboard. Distinguish real devices from emulation.

@@ -163,8 +163,8 @@ html[lang=ar] .hero#home h1{font-size:clamp(2.6rem,5.5vw,5rem);line-height:1.26;
 #guideCards>article[role=listitem]:not(:last-child)::before{content:'';position:absolute;inset-inline-start:calc(var(--step-size)/2 - .5px);top:calc(var(--step-size)/2);bottom:calc(var(--step-size)/-2);width:1px;background:#aeb9a9;z-index:-1}
 #guideCards>article[role=listitem] b{position:relative;z-index:1;width:var(--step-size);height:var(--step-size);margin:0;border-radius:50%;border:1px solid #718674;background:#263d32;color:#e9d7ad;font:700 1.03rem/1 Arial,sans-serif;letter-spacing:.035em;box-shadow:0 0 0 5px var(--bg)}
 #guideCards .step-copy{padding-top:4px;min-width:0}
-#guideCards .step-copy h3{font-size:clamp(1.04rem,3.8vw,1.24rem);font-weight:700;color:#263d32;margin:0 0 6px;line-height:1.5}
-#guideCards .step-copy p{font-size:.93rem;line-height:1.75;color:#526457;margin:0;max-width:48ch}
+#guideCards .step-copy h3{font-size:clamp(1.16rem,4.2vw,1.34rem);font-weight:800;color:#203429;margin:0 0 6px;line-height:1.45}
+#guideCards .step-copy p{font-size:.98rem;font-weight:600;line-height:1.75;color:#405347;margin:0;max-width:48ch}
 #guide.section-enter #guideCards>article[role=listitem] b{animation:stepArrival .56s var(--ease) both}
 #guide.section-enter #guideCards>article[role=listitem]:nth-child(2) b{animation-delay:110ms}
 #guide.section-enter #guideCards>article[role=listitem]:nth-child(3) b{animation-delay:220ms}
@@ -494,10 +494,13 @@ html[data-input-mode="touch"] .compare-check input[data-touch-pressed]:not(:disa
 #guideCards>article[role=listitem] b::before{content:'';position:absolute;inset:0;background:#263d32;border-radius:50%;z-index:-1}
 #guideCards>article[role=listitem] b svg{display:block;width:29px;height:29px;position:relative;flex:none}
 #guideCards>article[role=listitem]:not(:last-child)::before{display:none}
-#guideCards::before{content:'';position:absolute;inset-inline-start:calc(var(--step-size)/2 - 1.5px);top:var(--journey-y1,31px);height:calc(var(--journey-y3,275px) - var(--journey-y1,31px));width:3px;border-radius:3px;background:linear-gradient(#b6a27a,#a68b5d,#b6a27a);z-index:-1;pointer-events:none}
+#guideCards::before{content:'';position:absolute;inset-inline-start:calc(var(--step-size)/2 - 1.5px);top:var(--journey-y1,31px);height:calc(var(--journey-y3,275px) - var(--journey-y1,31px));width:3px;border-radius:3px;background:#bdb59e;z-index:-1;pointer-events:none}
 #guideCards>article[role=listitem] .step-copy{min-width:0}
 @media(prefers-reduced-motion:no-preference){
 #guideCards .step-copy{transform:translateY(8px)}
+/* Fill follows the existing travelling light exactly, leaving a softly lit trail. */
+#guideCards.journey-play>article[role=listitem]:first-child::before{display:block;content:'';position:absolute;inset-inline-start:calc(var(--step-size)/2 - 1.5px);top:calc(var(--step-size)/2);bottom:auto;width:3px;height:0;border-radius:3px;background:#d1a457;box-shadow:0 0 6px #d9b56d99,0 0 12px #d9b56d55;z-index:0;pointer-events:none;animation:takweenJourneyFill 5s linear .15s both}
+@keyframes takweenJourneyFill{0%{height:0;opacity:0}4%,17%{height:0;opacity:1}39%,57%{height:calc(var(--journey-y2) - var(--journey-y1));opacity:1}79%,100%{height:calc(var(--journey-y3) - var(--journey-y1));opacity:1}}
 #guideCards.journey-play::after{content:'';position:absolute;inset-inline-start:calc(var(--step-size)/2 - 5px);top:0;width:10px;height:10px;border-radius:50%;background:#ffe3a4;box-shadow:0 0 8px 3px #c7a567a8,0 0 15px #e4c184;z-index:0;pointer-events:none;animation:takweenJourneyStops 5s linear .15s both}
 #guideCards.journey-play>article[role=listitem] b::before{animation:takweenDiscArrival 1.05s ease-in-out .15s both}
 #guideCards.journey-play .step-copy{animation:takweenCopyRise .75s .15s cubic-bezier(.2,.75,.25,1) both}

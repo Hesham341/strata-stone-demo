@@ -20,6 +20,11 @@ const style=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.backgrou
   assert.deepEqual(await p.locator('#guideCards article>b svg').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width)),[29,29,29]);
   assert.equal(await l('#guideCards article>b').evaluate(e=>getComputedStyle(e).boxShadow),'none');
   assert.equal(await l('#guideCards article>b').evaluate(e=>getComputedStyle(e).transform),'none');
+  // Seek both synchronized animations through their travel and stop frames.
+  const lineErrors=await p.evaluate(()=>{const g=document.querySelector('#guideCards'),a=g.firstElementChild,all=g.getAnimations({subtree:true}),fill=all.find(x=>x.animationName==='takweenJourneyFill'),dot=all.find(x=>x.animationName==='takweenJourneyStops');if(!fill||!dot)throw Error('missing journey animation');const y1=parseFloat(g.style.getPropertyValue('--journey-y1'));fill.pause();dot.pause();const errors=[];for(const t of [150,1000,1550,2100,3000,3550,4100,5150]){fill.currentTime=t;dot.currentTime=t;errors.push(Math.abs(parseFloat(getComputedStyle(a,'::before').height)-(new DOMMatrix(getComputedStyle(g,'::after').transform).f+5-y1)))}fill.play();dot.play();return errors});
+  assert(Math.max(...lineErrors)<1,'illuminated trail must follow dot');
+  assert.equal(await l('#guideCards .step-copy h3').evaluate(e=>getComputedStyle(e).fontWeight),'800');
+  assert.equal(await l('#guideCards .step-copy p').evaluate(e=>getComputedStyle(e).fontWeight),'600');
   await tap('[data-cat=granite]');assert.equal(await l('[data-cat=granite]').getAttribute('aria-pressed'),'true');await tap('[data-cat=all]');
   await tap('[data-compare=m1]');assert(await l('[data-compare=m1]').isChecked());await tap('[data-compare=m2]');await tap('#compareOpen');assert(await l('#dialog').isVisible());await tap('#closeDialog');await tap('#compareClear');
   await tap('.project-image-button');assert(await l('#dialog').isVisible());await tap('#closeDialog');

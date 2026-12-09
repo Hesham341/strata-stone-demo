@@ -33,3 +33,5 @@ Never commit secrets or expose secret values in logs, reports or screenshots. Us
 - Gate mouse hover on genuine pointer modality; use input-mode.js for temporary press feedback and clear on pointerup, cancellation, scrolling and navigation. Preserve keyboard focus and real selected/checked/expanded states.
 - Keep the menu icon-only with an accessible localized label, borderless language and menu controls with 44px targets, and the MOTIO/Honey-style 140ms exit and 360ms entrance language transition. Respect reduced motion and preserve form/filter selections.
 - Run tests/touch-regression.cjs in site-local Website QA. Verify repeated touch taps, language, filters, comparison, details, quote preview, cancellation, mouse and keyboard. Distinguish real devices from emulation.
+
+- Journey: keep the three icon circles ring-free, animate the disc only (10% scale) and retain fixed-size icons and equal spacing. Test menu entry/exit and rapid reversal, inline material acknowledgement and smooth collapse, optional area ranges, and no governorate in validation or WhatsApp preview.

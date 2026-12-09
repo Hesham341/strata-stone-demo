@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=process.env.QA_URL||'http://127.0.0.1:8765/';
+const style=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderWidth,s.boxShadow,s.opacity,s.transform,s.color]});
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+ for(const [name,opts] of [['Android',{viewport:{width:360,height:649},isMobile:true,hasTouch:true}],['iPhone-size',{viewport:{width:393,height:695},isMobile:true,hasTouch:true}],['hybrid',{viewport:{width:1440,height:900},hasTouch:true}]]){
+  const c=await browser.newContext(opts);
+  await c.route(/https?:\/\/([^/]+\.)?(clarity\.ms|wa\.me|whatsapp\.com|sentry\.io)(\/|$)/i,r=>r.abort());
+  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);
+  await p.goto(base+'?clarity=off',{waitUntil:'domcontentloaded'});
+  const l=s=>p.locator(s).first(),lang=()=>p.locator('html').getAttribute('lang');
+  async function tap(s){await l(s).tap();await p.waitForTimeout(280);assert.equal(await p.locator('[data-touch-pressed]').count(),0,s+' stuck press');assert.equal(await p.locator('html').getAttribute('data-input-mode'),'touch',s+' wrong modality')}
+  const before=await style(l('#lang'));await tap('#lang');await p.waitForTimeout(320);assert.equal(await lang(),'en');assert.deepEqual(await style(l('#lang')),before);
+  await tap('#lang');await p.waitForTimeout(320);assert.equal(await lang(),'ar');
+  if(name!=='hybrid'){const b=await style(l('#menu'));await tap('#menu');assert.equal(await l('#menu').getAttribute('aria-expanded'),'true');await tap('#menu');assert.equal(await l('#menu').getAttribute('aria-expanded'),'false');assert.deepEqual(await style(l('#menu')),b);assert.equal(await l('#menu').innerText(),'');}
+  await tap('[data-cat=granite]');assert.equal(await l('[data-cat=granite]').getAttribute('aria-pressed'),'true');await tap('[data-cat=all]');
+  await tap('[data-compare=m1]');assert(await l('[data-compare=m1]').isChecked());await tap('[data-compare=m2]');await tap('#compareOpen');assert(await l('#dialog').isVisible());await tap('#closeDialog');await tap('#compareClear');
+  await tap('.project-image-button');assert(await l('#dialog').isVisible());await tap('#closeDialog');
+  await tap('[data-image-detail=m1]');await tap('#dialog [data-quote]');await p.waitForTimeout(400);assert.equal(await l('#materialSelect').inputValue(),'m1');
+  await tap('#projectTypeTrigger');await tap('#projectTypeOptions [data-value=floor]');await tap('#cityTrigger');await tap('#cityOptions [data-value=amman]');await l('#area').fill('25');
+  await tap('#lang');await p.waitForTimeout(320);assert.equal(await lang(),'en');assert.equal(await l('#materialSelect').inputValue(),'m1');assert.equal(await l('#city').inputValue(),'amman');assert.equal(await l('#area').inputValue(),'25');
+  await tap('#quoteForm button[type=submit]');assert((await l('#reviewMessage').inputValue()).includes('Natural marble 1'));await tap('#closeReview');
+  await l('#lang').dispatchEvent('pointerdown',{pointerType:'touch',pointerId:42,clientX:10,clientY:10});assert.equal(await p.locator('[data-touch-pressed]').count(),1);
+  await l('#lang').dispatchEvent('pointercancel',{pointerType:'touch',pointerId:42});assert.equal(await p.locator('[data-touch-pressed]').count(),0);
+  if(name==='hybrid'){await p.waitForTimeout(450);await p.mouse.move(1,1);await l('#lang').hover();await p.waitForTimeout(300);assert.equal(await p.locator('html').getAttribute('data-input-mode'),'mouse');assert.equal(await l('#lang').evaluate(e=>getComputedStyle(e).color),'rgb(96, 118, 95)');await p.keyboard.press('Tab');assert(await p.evaluate(()=>document.activeElement.matches(':focus-visible')));}
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);assert.deepEqual(errors,[]);console.log('PASS Takween '+name+' touch, navigation, language and quote');await c.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

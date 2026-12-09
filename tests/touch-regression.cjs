@@ -25,6 +25,13 @@ const style=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.backgrou
   assert(Math.max(...lineErrors)<1,'illuminated trail must follow dot');
   assert.equal(await l('#guideCards .step-copy h3').evaluate(e=>getComputedStyle(e).fontWeight),'800');
   assert.equal(await l('#guideCards .step-copy p').evaluate(e=>getComputedStyle(e).fontWeight),'600');
+  if(name!=='hybrid'){
+    const grid=await l('#catalog').evaluate(e=>{const cards=[...e.querySelectorAll('.stone-card:not([hidden])')],r=cards.map(c=>c.getBoundingClientRect());return {columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,scroll:e.scrollWidth-e.clientWidth,rows:r.map(x=>x.y),width:r[0].width,clipped:cards.some(c=>c.scrollWidth>c.clientWidth+1),targets:cards.every(c=>c.querySelector('.btn').getBoundingClientRect().height>=44&&c.querySelector('.compare-check').getBoundingClientRect().height>=44)}});
+    assert.equal(grid.columns,2);assert.equal(grid.scroll,0);assert.equal(grid.rows[0],grid.rows[1]);assert(grid.rows[2]>grid.rows[1]);assert(!grid.clipped&&grid.targets);
+    assert.equal(await p.locator('#catalogHint').count(),0);assert.equal(await l('#projectsGrid').evaluate(e=>getComputedStyle(e).display),'flex');
+    await l('#search').fill('رخام طبيعي 1');assert.equal(await p.locator('.stone-card:not([hidden])').count(),1);assert(Math.abs((await l('.stone-card:not([hidden])').boundingBox()).width-grid.width)<1);
+    await l('#search').fill('no-matching-material-qa');assert(await l('#catalogEmpty').isVisible());await l('#search').fill('');
+  }
   await tap('[data-cat=granite]');assert.equal(await l('[data-cat=granite]').getAttribute('aria-pressed'),'true');await tap('[data-cat=all]');
   await tap('[data-compare=m1]');assert(await l('[data-compare=m1]').isChecked());await tap('[data-compare=m2]');await tap('#compareOpen');assert(await l('#dialog').isVisible());await tap('#closeDialog');await tap('#compareClear');
   await tap('.project-image-button');assert(await l('#dialog').isVisible());await tap('#closeDialog');

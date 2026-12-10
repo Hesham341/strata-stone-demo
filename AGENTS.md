@@ -35,3 +35,5 @@ Never commit secrets or expose secret values in logs, reports or screenshots. Us
 - Run tests/touch-regression.cjs in site-local Website QA. Verify repeated touch taps, language, filters, comparison, details, quote preview, cancellation, mouse and keyboard. Distinguish real devices from emulation.
 
 - Journey: keep the three icon circles ring-free, animate the disc only (10% scale) and retain fixed-size icons and equal spacing. Test menu entry/exit and rapid reversal, inline material acknowledgement and smooth collapse, optional area ranges, and no governorate in validation or WhatsApp preview.
+
+- Keep inline prefill acknowledgement stable during active form interaction and open select menus; defer automatic collapse until safe. Preserve 44px logo and comparison action touch targets, compact comparison on short landscape screens, correct direct-recipient WhatsApp copy, and bilingual footer privacy disclosure with the existing Clarity opt-out mechanism. Do not change analytics masking or Sentry configuration.
